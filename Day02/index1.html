@@ -1,0 +1,59 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root">Hello from DOM</div>
+  </body>
+</html>
+
+<script type="text/babel">
+  function ButtonComponent({ lablel, onClick }) {
+    return <button onClick={onClick}>{lablel}</button>;
+  }
+
+  function login() {
+    alert("User login Success");
+  }
+
+  function UserInfo({ name, age, city }) {
+    return (
+      <div>
+        <h4>📛UserName: {name}</h4>
+        <p>🔞Age: {age}</p>
+        <p>🌏 Location: {city}</p>
+      </div>
+    );
+  }
+
+  function logout() {
+    alert("User logged Out");
+  }
+
+  function App() {
+    return (
+      <>
+        <ButtonComponent onClick={login} lablel="Login" />
+        <ButtonComponent onClick={logout} lablel="logout" />
+        <UserInfo name="Sibbu Bhai" age={24} city="Dehradun" />
+        <UserInfo name="Alber Einstien" age={22} city="Mumbai" />
+      </>
+    );
+  }
+
+  let root = ReactDOM.createRoot(document.getElementById("root"));
+  root.render(<App />);
+</script>
+
+/// User State is the hook in react library
